@@ -1,0 +1,91 @@
+version: "v0.4"
+project:
+  name: "Cyclicity of the boundary spectrum for positive semigroups"
+  description: >-
+    For a resolvent-positive linear relation with nonempty spectrum on a complex
+    Banach lattice, the spectral bound s is a finite real spectral value. If
+    s + iβ belongs to the spectrum then so does s + ikβ for every integer k.
+    This applies to generators of positive strongly continuous semigroups.
+    Accumulation of the boundary ordinates at zero gives the whole vertical
+    line through s. A second comparison treats a Volterra perturbation of
+    rotations with spectrum iℤ, empty point spectrum, and scaled resolvent
+    norm exp(1/a) at each positive real a.
+  authors: ["Wolfgang Arendt", "Matthew J. Colbrook"]
+  responsible_maintainers: ["Matthew J. Colbrook"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["47B65", "47D06", "47A10"]
+sources:
+  - title: "Cyclicity of the boundary spectrum for positive semigroups"
+    authors: ["Wolfgang Arendt", "Matthew J. Colbrook"]
+    type: "manuscript"
+    location: "Manuscript dated 10 December 2026, Theorem 1.1 and §§2–4"
+    relationship: "formalizes"
+    note: "The correspondence between the mathematical results and the Lean development is in CLAIMS.md."
+  - title: "On the Cyclicity Conjecture"
+    authors: ["Alexander Dobrick"]
+    id: "arXiv:2610.10093v1"
+    relationship: "background"
+    note: "The manuscript adapts Dobrick’s operator argument in the proof for resolvent-positive relations."
+related_formalizations:
+  - id: "https://github.com/davidmunozlahoz/banlat/tree/c7b8f33e7666d5bc64aa2778383b464ad29e974c"
+    relationship: "builds-on"
+    note: "The vendored BanLat proofs supply results on lattice quotients, biduals, two-component duality, order extensions and the Kakutani representation. BanLatPort/NOTICE identifies the upstream source and port."
+status:
+  scope: >-
+    The main comparison verifies Theorem 1.1 for arbitrary complex graph relations
+    under the hypotheses of the paper, its application to strong semigroup generators,
+    Corollary 4.1 and 33 supporting theorems. A separate comparison verifies the
+    Volterra-perturbed rotation example, including the generator, spectrum,
+    empty point spectrum, essential singularities and real-axis norm.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 (Codex)"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.35.0, Mathlib, Lake Comparator, NanoDa and the Palomar-pinned con-ron kernel."
+      prompting_notes: "Develop proofs under the hypotheses of the paper and compare them against separately reviewed Lean statements."
+  notes: >-
+    Codex agents wrote the Lean formalisation, checked the correspondence with the
+    manuscript, and reviewed the proof arguments. VERIFICATION.md describes the
+    AI reviews and the independent kernel checks.
+fidelity:
+  divergences: >-
+    The ordered enlargement is implemented as the complexification of the real
+    sequence quotient bidual. The action preserves operator norms by complex
+    lattice duality. An exact binomial inequality gives the decay used in the
+    proof, and a separate theorem gives the Wallis asymptotic. The realization
+    theorems of Derndinger and Glück and the construction of Glück’s Markov
+    example are cited inputs to the corresponding examples. Their uses are
+    specified in CLAIMS.md.
+review:
+  status: "Human authors checked the Lean statements. Additional AI review and kernel verification completed."
+  reviewers: ["Wolfgang Arendt", "Matthew J. Colbrook", "OpenAI Codex (AI review)"]
+  notes: >-
+    Wolfgang Arendt and Matthew J. Colbrook checked the Lean statements against
+    the mathematical statements in the paper. Codex agents also reviewed statement
+    fidelity and proof arguments. Comparator and the kernels checked the proofs.
+alignment:
+  namespace: "CyclicityPalo, CyclicityVerified, CyclicityExamples"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "CyclicityPalo.resolventPositive_boundaryCyclicity"
+      module: "Solution"
+      status: "proved"
+    - source: "Introduction, application to positive strongly continuous semigroups"
+      lean: "CyclicityPalo.positiveC0Semigroup_boundaryCyclicity"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 4.1"
+      lean: "CyclicityVerified.boundary_geometry"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 4, rotations with a Volterra perturbation"
+      lean: "CyclicityExamples.rotations_with_volterra_perturbation"
+      module: "ExampleSolution"
+      status: "proved"
+acknowledgements: "The Lean, Mathlib and BanLat contributors."

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ExampleChallenge",
+  "solution_module": "ExampleSolution",
+  "theorem_names": [
+    "CyclicityExamples.rotations_with_volterra_perturbation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

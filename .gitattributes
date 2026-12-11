@@ -1,0 +1,5 @@
+# Preserve the exact bytes of the inputs identified in verification.json.
+*.lean -text
+*.json -text
+lean-toolchain -text
+lakefile.toml -text

@@ -1,0 +1,5 @@
+Source: https://github.com/davidmunozlahoz/banlat/tree/c7b8f33e7666d5bc64aa2778383b464ad29e974c
+License: Apache License, Version 2.0.
+Each module retains its upstream author credits. The local port changes module declarations and import paths for Lean v4.35.0 and enables the standard compatibility option for upstream definitions with private proof fields. LatticePSum/Holder.lean makes the negation of a finite sum explicit in one proof.
+Archive: https://codeload.github.com/davidmunozlahoz/banlat/zip/c7b8f33e7666d5bc64aa2778383b464ad29e974c
+Archive SHA-256: 3109a1877c5a02a96bf4009b76982711cbbf378b62cdba1f74eca37e5958ce4a

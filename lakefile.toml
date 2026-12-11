@@ -1,0 +1,222 @@
+name = "cyclicity_palomar"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution", "ExampleChallenge", "ExampleSolution", "Axioms", "FullAxioms", "ExampleAxioms", "AdditionalAxioms"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "BanLatPort"
+globs = ["BanLatPort.+"]
+
+[[lean_lib]]
+name = "AdditionalAxioms"
+
+[[lean_lib]]
+name = "AlignmentProofs"
+
+[[lean_lib]]
+name = "ApproximateProofs"
+
+[[lean_lib]]
+name = "AverageCriticality"
+
+[[lean_lib]]
+name = "Axioms"
+
+[[lean_lib]]
+name = "BinomialProofs"
+
+[[lean_lib]]
+name = "BlockLiftProofs"
+
+[[lean_lib]]
+name = "BoundedExamples"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "ComplexPairDuality"
+
+[[lean_lib]]
+name = "ContractiveLift"
+
+[[lean_lib]]
+name = "CriticalProofs"
+
+[[lean_lib]]
+name = "CylinderModel"
+
+[[lean_lib]]
+name = "DominatedPencil"
+
+[[lean_lib]]
+name = "ExampleAxioms"
+
+[[lean_lib]]
+name = "ExampleChallenge"
+
+[[lean_lib]]
+name = "ExampleProofs"
+
+[[lean_lib]]
+name = "ExampleSolution"
+
+[[lean_lib]]
+name = "ExampleStatements"
+
+[[lean_lib]]
+name = "FilterProofs"
+
+[[lean_lib]]
+name = "FilterSeries"
+
+[[lean_lib]]
+name = "FilterWeights"
+
+[[lean_lib]]
+name = "FourierProofs"
+
+[[lean_lib]]
+name = "FullAxioms"
+
+[[lean_lib]]
+name = "GeneratorProofs"
+
+[[lean_lib]]
+name = "GeometryProofs"
+
+[[lean_lib]]
+name = "IntegerLimit"
+
+[[lean_lib]]
+name = "LaplaceProofs"
+
+[[lean_lib]]
+name = "LatticeProofs"
+
+[[lean_lib]]
+name = "LiftedRadius"
+
+[[lean_lib]]
+name = "MainProof"
+
+[[lean_lib]]
+name = "MarkovConsequence"
+
+[[lean_lib]]
+name = "MaximumPrinciple"
+
+[[lean_lib]]
+name = "ModulusProofs"
+
+[[lean_lib]]
+name = "NormalizedCyclicity"
+
+[[lean_lib]]
+name = "NormalizeMain"
+
+[[lean_lib]]
+name = "OrderBidualExtension"
+
+[[lean_lib]]
+name = "OrderLiftProofs"
+
+[[lean_lib]]
+name = "PaperDefinitions"
+
+[[lean_lib]]
+name = "PaperGeometry"
+
+[[lean_lib]]
+name = "PencilProofs"
+
+[[lean_lib]]
+name = "PhaseGlobal"
+
+[[lean_lib]]
+name = "PhaseIdeal"
+
+[[lean_lib]]
+name = "PhaseIsometry"
+
+[[lean_lib]]
+name = "PhaseOrderExtension"
+
+[[lean_lib]]
+name = "PhasePrincipal"
+
+[[lean_lib]]
+name = "QuotientLatticeProofs"
+
+[[lean_lib]]
+name = "RealizationConsequence"
+
+[[lean_lib]]
+name = "RelationProofs"
+
+[[lean_lib]]
+name = "ResolventAnalytic"
+
+[[lean_lib]]
+name = "RotationNorm"
+
+[[lean_lib]]
+name = "RotationProofs"
+
+[[lean_lib]]
+name = "RotationSpectrum"
+
+[[lean_lib]]
+name = "RotationSum"
+
+[[lean_lib]]
+name = "SemigroupProofs"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "SourceDetails"
+
+[[lean_lib]]
+name = "SpectralProofs"
+
+[[lean_lib]]
+name = "StirlingProofs"
+
+[[lean_lib]]
+name = "TranslationProofs"
+
+[[lean_lib]]
+name = "VesentiniProofs"
+
+[[lean_lib]]
+name = "VolterraExample"
+
+[[lean_lib]]
+name = "VolterraFourier"
+
+[[lean_lib]]
+name = "VolterraGrowth"
+
+[[lean_lib]]
+name = "VolterraModes"
+
+[[lean_lib]]
+name = "VolterraProofs"
+
+[[lean_lib]]
+name = "VolterraResolvent"
+
+[[lean_lib]]
+name = "VolterraSemigroup"
+
+[[lean_lib]]
+name = "VolterraSingularity"
+
+[[lean_lib]]
+name = "VolterraSpectrum"

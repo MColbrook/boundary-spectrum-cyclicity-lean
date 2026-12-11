@@ -1,0 +1,676 @@
+{
+  "description": "Local Lean verification of the boundary-spectrum theorems, the Volterra example and supporting results.",
+  "scope": {
+    "source_sha256": "SHA-256 of exact Lean source bytes, checked against the three final source manifests. The axiom reports cover the named queries.",
+    "environment_sha256": "SHA-256 of the original pinned toolchain selector and dependency manifest.",
+    "config_sha256": "SHA-256 of the exact comparator configuration bytes.",
+    "comparisons": "The challenge and solution SHA-256 values are hashes of complete lean4export NDJSON bytes. The kernel declaration count includes transitive dependencies. The command lines below use directory-independent filenames for the exports.",
+    "registry": "These are local kernel and Comparator results."
+  },
+  "toolchain": {
+    "lean": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lake": "5.0.0-src+eb6cafb",
+    "exporter": "lean4export",
+    "exporter_version": "3.1.0",
+    "export_format": "3.1.0",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "independent_checker": {
+    "policy_repository": "PalomarRegistry/PalomarSubmission",
+    "policy_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "release": "v4.37.0-rc2",
+    "release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+    "archive_sha256": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+    "binary_sha256": {
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "con-leche": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06"
+    },
+    "mode": "verified",
+    "workers": 2,
+    "fallback_used": false
+  },
+  "attribution": "Wolfgang Arendt and Matthew J. Colbrook authored the manuscript. The Lean proofs use Mathlib and an adapted selection of BanLat. The vendored source headers, licence and notice identify upstream contributors.",
+  "numerical_tactics": {
+    "used_in_sources": [
+      "norm_num",
+      "ring",
+      "linarith",
+      "nlinarith",
+      "omega",
+      "positivity",
+      "exact_mod_cast"
+    ],
+    "verification": "These Lean tactics construct proof terms checked by the kernel."
+  },
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "environment_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "6b609241894dcdeea92fef67152e9d894b8e2d0b3b999c22feb983c34fbbd936"
+  },
+  "config_sha256": {
+    "comparator.json": "2bd0d563ecbdc12a7b70e77fa4e6e4f562749f94fecee2fe8a14b0991c8e9a34",
+    "comparator.example.json": "fa7a5d6219413ea599540abc5657f11f57ce8f6ebe186c7ec7e03e9c024a600b"
+  },
+  "source_sha256": {
+    "AdditionalAxioms.lean": "ad2bb7adb2ea74d92442541ebe9357845249261ff2d4e15d4baf59c8f1e44090",
+    "AlignmentProofs.lean": "a8167b57a29d1ba89b218520d0f72a31f38a2b94f3ca98f898a2df0b1fac8985",
+    "ApproximateProofs.lean": "4b5d678054a2e054258fa7c0b11fa986621565a96e39ed649a31ae121f6d1064",
+    "AverageCriticality.lean": "b473b2f9d466464732feaf565fe6456a270db7a69a860c25ef39cebe5afb5aa0",
+    "Axioms.lean": "d0cfa5968eaae9b00c1d680fcd56640b00b3dc3fb689bd1f11ff14289584ef9e",
+    "BanLatPort/AMSpace/Basic.lean": "e1d637130345d41c35246b28cdff7f70bce0ece37f3e5aea3916f2e5712f0daa",
+    "BanLatPort/AMSpace/Characters.lean": "0b25b35ca52c9690d703edc5ae6f006bcec0cdb3f28de7add34eead6936676e7",
+    "BanLatPort/AMSpace/Kakutani.lean": "a5377066a5b20be75c2832f4331a50d3349803ca72de52a9817ff64cd0ba86a2",
+    "BanLatPort/AMSpace/Maximal.lean": "4520e921c365dfb0040ebb0eb64dd19bb6a3b428dfc31167a96589abcfa3aa0c",
+    "BanLatPort/Basic.lean": "90a6b2d31b4d3bb98cf32ae6409c15a9ce91712e48a7131b2cddd6c5511a0a98",
+    "BanLatPort/Bidual/Basic.lean": "dea28bc73b8b76540c06917a62f378708bf8e3007fcc9bd950be22c38f9e69d1",
+    "BanLatPort/ComplexBanachLattice/Basic.lean": "40f133f22f08e935fc402e46b4332b03b8b3155492b2ef797984ffd49d51ea5f",
+    "BanLatPort/ComplexBanachLattice/Complexification/Basic.lean": "2f86252dab47f8b41c35d2d1e501714bf46439088ebb5a7962abed84ab01dbec",
+    "BanLatPort/ComplexBanachLattice/Modulus/Basic.lean": "4896c7b5e618fb7ada18cb10953b98e985927e92af16fe8a2e2fd225e8bd1764",
+    "BanLatPort/ComplexBanachLattice/Modulus/FunctionalCalculus.lean": "45757678f3ec5d6a1f64a93aa59c21655fa1b6dc88c44ea11c0f9187f71d2960",
+    "BanLatPort/Convergences/Uniform.lean": "3f06031d4133bfa3396dde69922f9f0e14d3d3ed276f3c3e8b8f0f97d0095f98",
+    "BanLatPort/Disjoint.lean": "76fac5cfee970760524c39432beaf9a03b08862c3c6fe1514594295e7b351725",
+    "BanLatPort/Dual.lean": "d41a3523c7d42736f282d51f3d4349feedef43a5e0a2c9de437a941ac64f4500",
+    "BanLatPort/Examples/CofK/Basic.lean": "97be1adc879ab1b16b7b4cadd63171811c41487ce8a4ad31fa126da7a102e27b",
+    "BanLatPort/Examples/CofK/FunctionalCalculus.lean": "bedd3cf110c62be9c6c1d1243e33da5659d304c57e5514598afb82accf93fcd5",
+    "BanLatPort/FunctionalCalculus.lean": "e7151fc61a368b65f16708774b3535dc6fffe1d5c089acb88eba657830dd8aa9",
+    "BanLatPort/LLexpr.lean": "d20653adcd12a045ec65adebbdf67f651702c69c341a668eb1845a7b06ae9e0e",
+    "BanLatPort/LatticePSum/Basic.lean": "b952f68036cf0c66a2841d2b9af1bfd04c121dcce090c33be0697c883fbbc7e4",
+    "BanLatPort/LatticePSum/Dual.lean": "dca2c443bf0a1713f71f8a95ab9dbb58d156022136ce9c99100d5eef09a75c66",
+    "BanLatPort/LatticePSum/Holder.lean": "2bbb43cef2326a93c64a4d663e0b87a85687cf35bbad2fa997bed1f31c2d26b5",
+    "BanLatPort/Normed.lean": "e81206a2dfc283d75942668c1565389cb39b661c18e5b691d4bece8405d9e5c6",
+    "BanLatPort/Operators/Extension/HahnBanach.lean": "a1d95dcae673afd759bb9940f82e842744f50b40b690f2fce9c60bfe9e570e9f",
+    "BanLatPort/Operators/Hom.lean": "d2d013814af384f4c07cb56a4134b816d8120883a2837ce90543047a8ccc83c4",
+    "BanLatPort/Operators/OrderBounded.lean": "044fd764d101376860d02a0e196116f9b9406bc976e1e8e4d601cf8e80496122",
+    "BanLatPort/Operators/Positive.lean": "4c85a60147c71321744f82d36e5b8644e10650281382eed139cde3fb73d71e43",
+    "BanLatPort/Operators/Regular.lean": "9e8d129e4eca536d84cc6439873c69a82731f02db1080d110831cb31409827f6",
+    "BanLatPort/Operators/RieszKantorovich.lean": "614ddea1bd0440ade270de15678610fcc688ef7e085ae22f7d3bcb8defb48e8a",
+    "BanLatPort/OrderComplete.lean": "d6ad0dd91ac2278370b592fecbbb3a69c8e26308b679429b2893cd0185246b4a",
+    "BanLatPort/OrderUnit.lean": "91ab4f5d5335c29c61e952266a1bc339e7f7bb51524fbbac52908aa798d3ab05",
+    "BanLatPort/Pi.lean": "83e2c11bdef7a54846b4c387c735acdbdbaa5435597a378654960972c004c951",
+    "BanLatPort/Preliminaries/PiLpDuality.lean": "05f452b84a9858b0eb2a00a8b983c99fe8c1e81172fbc3203cf48069f712cba2",
+    "BanLatPort/Quotient.lean": "caa5a1f6105bfc9e258c46436a5473aae80bc75dba52b0dd8adcf2b36a8db74e",
+    "BanLatPort/RieszDec.lean": "0ba666069e75aaef5d6054938cf548d2ab1d17d07d7d5fd776ef1178ab76e760",
+    "BanLatPort/Substructures/Band/BandProjection/Basic.lean": "86ddaeca209260c3db6aa4a8da1f30a9c50b568ef16297894d32581763bfb335",
+    "BanLatPort/Substructures/Band/BandProjection/PPP.lean": "c75473f310b8b264bc2c887e662c408c486f377054b8eb00cb597215234da9b5",
+    "BanLatPort/Substructures/Band/Basic.lean": "6c9fa2f79a2ddd0fcd45a89a15059b76174d820ddd751898c57d633c58aab997",
+    "BanLatPort/Substructures/Band/DisjointComplement.lean": "101b6e2b08724cfa10e574deb2b602079d7b2e98e8c3f52f61c7199cba615c95",
+    "BanLatPort/Substructures/Band/Generated.lean": "c3e7f688c408d5394d4d1037b558b92cc5574179ab586477eeb72a18e012ee80",
+    "BanLatPort/Substructures/Band/Lattice.lean": "bffcd2d0c512d2e2a769454d14783a2346e0e511c214669302b378cbe9583b4e",
+    "BanLatPort/Substructures/Ideal.lean": "0cfe8711c243dfd58c4b9d7b10afc3f6677895bc6fc06e3d2ec6f5929febc22e",
+    "BanLatPort/Substructures/Sublattice.lean": "759389373a2cf4e92eb316eaa683cf92bfdd8080f767774d242897a3571dae6c",
+    "BinomialProofs.lean": "fc893b019f5e33a95740a3fea91a159f4d8db5f8c2c24e466c8d7e7956924d8b",
+    "BlockLiftProofs.lean": "a7501c94f7d190ee065d6ac6837a03a240d3214ce7cd60007ee94ea2248c7357",
+    "BoundedExamples.lean": "b145ee0c91265426adf81d22c423953d588c2beeb50d2d53ff73afcb45d0be3e",
+    "Challenge.lean": "d8180b4d4c1bb0c9fecf9bb0f4ec3e8ec6c530249433ded5975ba7806b9d68ef",
+    "ComplexPairDuality.lean": "87e498f1b60a6cca8546204d155cd6d16867e84e45c744a5a360135fd4af4627",
+    "ContractiveLift.lean": "b49921f2f126344ec930bd744c404d5a8f7c49a519b0b889c5d61f8424d6460f",
+    "CriticalProofs.lean": "a5c5d41bb8a6cc2c61c98a62224372bb6d538fc285e742e6c9a978c69ccf2b22",
+    "CylinderModel.lean": "6c867c4ebb8cc53a8c4986df069fcf06d4e286e97cbbfe9c91dbaa4e8612fcf4",
+    "DominatedPencil.lean": "364efdb232da7969ee42cb76960a6da1d48c5746255bb93831b71c960420a652",
+    "ExampleAxioms.lean": "470472b9f2675ff4cb15da2a91496cc11d28eeccba6298cd684eb9ebb8c171aa",
+    "ExampleChallenge.lean": "48e9d059298677673ba82fb8d9cbed91fbc10e73215627025589d465792287df",
+    "ExampleProofs.lean": "29ba8d8f8c48b42d20ec01dc97763e2a9a6b0f884574d1cbd2d7371393f8e19d",
+    "ExampleSolution.lean": "b1074df7275edd93e5ce332d3f06ee1adf25ae7135dd396d2191fd11d7834e07",
+    "ExampleStatements.lean": "43216189c767db833872f6ef26ce6cd77daff83776c55e35d1cdfd934c396457",
+    "FilterProofs.lean": "3b3768f9320842597af9df224dd7c05316f0994dad7f6e1f6acc11418ffdaa15",
+    "FilterSeries.lean": "acb877830484a4254ab6b1e6701e8f4d4737d77adbdf1d9c0cb68194f99213dd",
+    "FilterWeights.lean": "4f8d20617f700f0e75a56aa3650f026ea7cbeca3200289635f38864ba4b961bd",
+    "FourierProofs.lean": "20de8fe300d5d60ada5ad08bdd868b24819939f1125302915197933878fe40b0",
+    "FullAxioms.lean": "8fb74a536b906051bd60f9bd8b6aae07a1f3033ddd376f782fb8d12a50ca6861",
+    "GeneratorProofs.lean": "a6861f113aeb60fc0008d18f3e89902a8fa6eba58c4c3bcc5fb125aca652b59a",
+    "GeometryProofs.lean": "ff331c3826d2b575eff788678278f0cc0d9af0a1fe69489e54fc7c96a049db35",
+    "IntegerLimit.lean": "044e8d505f77a6bbd03c9ae4a0b5189b70b888360f312320e17a9153461cff10",
+    "LaplaceProofs.lean": "5f97272fa123928c9df32584f17649039f0a0f5407298b451d4d2c92818e4d66",
+    "LatticeProofs.lean": "3905b69740bb775b6123f74cc235d28bb6bb27ab5728f1e9659a0d8e49c35e8b",
+    "LiftedRadius.lean": "ab51e1ca8d8fbaa2930107b9aa34d4369fc8e8e772c6329c58d5f6fe2ba84942",
+    "MainProof.lean": "239dfbdd0ed3160801c3932d751ecaee1801040d0af7d00183f9901b0898d606",
+    "MarkovConsequence.lean": "0482691f76c6620bffd626fe173603259354ae5bf42d2513ce628a3e5c6a617f",
+    "MaximumPrinciple.lean": "b48a24623c5c25cf015e473891b37118a00270dd8209c1d9b9de872485e9cfd8",
+    "ModulusProofs.lean": "1ad89a8499d9f6789073fb6b1496e555dfe952a70d9f766a9e6c1be5c64b9023",
+    "NormalizeMain.lean": "5cee597337e57dedd210846a57762950ba5efa61dd6c09fe29532cb5b4e986fb",
+    "NormalizedCyclicity.lean": "08a5c4670e3bc62b2a23d676f9b42ac214869c1c4254f89247865ff3a25f6c8c",
+    "OrderBidualExtension.lean": "0f9314ab2ebdb51a9a6f8fb3dcee4d8c84cdb46dabea7207f59fc80475545d43",
+    "OrderLiftProofs.lean": "ae8268ba57804d0c2f12b4a7eeb21d932df5dc19065d363d4138829f3db2720f",
+    "PaperDefinitions.lean": "54ded7b6c09e01d63d9bb24561c0b9d6ff06a254a3cdee4e250a6a1ca919ba5b",
+    "PaperGeometry.lean": "8635105a42380695bb05dc860e3711d3a25733e8d81ce42ad8823a8bca2bbf05",
+    "PencilProofs.lean": "94d295b846981dc11a413591e5e01c285f72d96f6919c6ec125e6fa0f246e175",
+    "PhaseGlobal.lean": "00fdc680c7a72cc566c669209fec3908056232d7c3d0c55bad2b28e4835dedab",
+    "PhaseIdeal.lean": "7fa02e3eb650ac5cc333a80da6c08ab99a346eba374a881805e63914b4405df5",
+    "PhaseIsometry.lean": "7c50082ebaa631690d7a149d0b84d04924ea753f8dd3e4e111b0cfb79c8d116f",
+    "PhaseOrderExtension.lean": "b8c4a860aca3eb64f0a4689e3d710d49e44663cd988d9a54f19ac6f57bf03629",
+    "PhasePrincipal.lean": "fcb135bb428387cec4e7c75d332c1a5741e2572eccdd3b1973f9a517fb7ab196",
+    "QuotientLatticeProofs.lean": "395df4b3d967fbc64450af83e0461657385149f725a5533f5fcdb286a1f2252b",
+    "RealizationConsequence.lean": "6f9edebdd418ff8408474bd94b0488310d80059631cd760e06bf14b3c15ce9c7",
+    "RelationProofs.lean": "2cca75533b173ac67b7b15645a7e184c556f3a5f5ac22b54b6e3438e377c6281",
+    "ResolventAnalytic.lean": "d62db2cae9904ce390f4fe09e56af7922d0298dc9b54e5274185769ed3f37227",
+    "RotationNorm.lean": "97847dfde7b43b3961b076d3a67e3134d7f2813bb19b30f133837ea4f2c6d85b",
+    "RotationProofs.lean": "1009e437ef351c848cf3594efc8f9541deecfa605dd767dea0a355aec72737f6",
+    "RotationSpectrum.lean": "93fa7e000547b3953c610ae4a6ac0e47c20b481f5f457ccf5ac3035288acb9ea",
+    "RotationSum.lean": "9731e30e5b4e57e3909556fb1122272f98cb5e2dd0db2e086b41357a40173a24",
+    "SemigroupProofs.lean": "afe9bba3263e93d1465a1d3841a51c2416de3d6b720e402f935d73ea0ff1e233",
+    "Solution.lean": "b7c7819ab4d66859b458839278aba6fd379389627a82eb4ed372b99de36cbe92",
+    "SourceDetails.lean": "f72c13fb295e38d2c9c5035a35773d4e4d2bb8f4f825ab84a30e696a848937f7",
+    "SpectralProofs.lean": "3010da988f12f84e968afa24c486afe88d0a28b0ce3ae214838bd5d2f71a48d6",
+    "StirlingProofs.lean": "6bf308a5a195c76587538e2f16a6aae6d8f94fe4f4124fa4421d594233f25e06",
+    "TranslationProofs.lean": "7f32e19d457cc61a2c3d320551f7d7e519a1dcafee7a55e1f4f4159a732bf0cc",
+    "VesentiniProofs.lean": "336b8702a3f8dd2ab08b95dbd574c2575ccb57a7da6b4010ef58af044676eea3",
+    "VolterraExample.lean": "f77b759a780c9cc52f1e83f31c60e3374e1c11d8f11ae799c33abd80debd33af",
+    "VolterraFourier.lean": "137da5712ac1c7606caac147e7999163f5732bf7e002aa54cd64e56631dc29fd",
+    "VolterraGrowth.lean": "274f97815b7988fff76bced6c891fc2cc8cd4696d2b35343248b1e3d5675c6db",
+    "VolterraModes.lean": "457baa64c8d0388420e44200643f982f2d44fe98955c30dc3d1ab7836392e615",
+    "VolterraProofs.lean": "68f66ef8a2db4261e30c70d51baae8240cc33b8fcdcd2ddcf47013d48dde6af6",
+    "VolterraResolvent.lean": "1ffd4494ad2b1f7b2c4c48e65faec8e2dfbbe85cebd2d5f0c202cbc3ca890e20",
+    "VolterraSemigroup.lean": "3ac1a5ca8b59a22a5629c9a047b8a76cff906f9eed73066a925161178c49cc14",
+    "VolterraSingularity.lean": "cee487e1a7326eefb3f7a4bc18970cb8d33eafa3ef7343a94ad940f941dc4710",
+    "VolterraSpectrum.lean": "ee6019b7046efa856377cf269478ca342910cc3cdb3b6c8350d8ae6598d2a90f"
+  },
+  "axiom_reports": {
+    "Axioms.lean": {
+      "CyclicityVerified.resolvent_unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.factorization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.inverse_formula": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.resolvent_identity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.commute": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.spectral_mapping": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.target_equivalence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.closed_spectrum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.common_eigenvector": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.fixed_spectral_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.disc_midpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.order_telescope": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.closed_ordinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.zero_mem": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.bounded_ordinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.accumulating_ordinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.nilpotent_example": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_formula": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_support": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_mass": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_peak_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_one_shift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_translation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.binomial_limit": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.normalization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.neumann_series": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.commutative_maximum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.spectral_maximum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.unit_approximate_eigenvectors": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.closed_pencil": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.weighted_translation_bound": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.positive_radius_monotone": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.semigroup_growth": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "FullAxioms.lean": {
+      "CyclicityPalo.resolventPositive_boundaryCyclicity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.positiveC0Semigroup_boundaryCyclicity": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityVerified.boundary_geometry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "ExampleAxioms.lean": {
+      "CyclicityPalo.isClosed_graph_of_resolvent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.isClosed_gappedOrdinates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.gappedOrdinates_isolated_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotation_positive_at_all_times": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotation_positive_c0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_reciprocal_real_shift_lt": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.bounded_resolventPositive_peripheral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.metzler_exponential_semigroup": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.metzler_peripheral": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.negativeCoordinate_resolventPositive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.spectrum_negativeCoordinate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.negativeCoordinate_zero_accumulates": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.cylinderCurry": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationGenerator_spectrum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationMode_in_generator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationResolvent_eval": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.isResolvent_rotationGenerator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationSum_isGeneratorGraph": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationSum_boundary": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationSum_spectrum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationSum_spectral_points_are_eigenvalues": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.rotationSum_not_additive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraOperator_injective": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_volterraOperator_pow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraOperator_eigenvector_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_fiberVolterra_pow": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationResolvent_factorization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationResolvent_hasSum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.isResolvent_volterraRotationGenerator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationGenerator_spectrum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.perturbed_rotation_eigenvector_eq_zero": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationResolvent_mode": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationResolvent_at_endpoint": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationResolvent_essential": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_scaled_volterraRotationResolvent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.scaled_volterraRotationResolvent_tendsto": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotation_isPositiveC0Semigroup": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotation_isGeneratorGraph": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotation_isResolventPositive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.volterraRotationResolvent_positive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityBinomial.wallis_mul_central_weight_sq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityBinomial.central_weight_mul_sqrt_pi_tendsto": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityBinomial.central_weight_isEquivalent": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityExamples.rotations_with_volterra_perturbation": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "AdditionalAxioms.lean": {
+      "CyclicityPalo.norm_const_sequence_class": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_sequenceQuotientAction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.real_pairing_le_product": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.dual_pair_norm_le": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_orderBidualAction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.norm_orderedSequenceExtension": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.gappedOrdinates_int_mul": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.boundary_of_imaginary_realization": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.positive_real_resolvent_of_contraction": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "CyclicityPalo.gluck_markov_consequence": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "comparisons": {
+    "comparator.json": {
+      "challenge_sha256": "466092257fc120e6397bb26e6824d54df1f9ec7a8d313c1132a4b1751cce1e87",
+      "solution_sha256": "af82ce2348ff0c04407f3fc51a4d2f9a83d972644a45efd418dd2209c7250285",
+      "theorems": 36,
+      "solution_export_bytes": 406497822,
+      "kernel_declarations": 55843,
+      "commands": [
+        "lake comparator --config comparator.json --challenge-from-export comparator.Challenge.ndjson --solution-from-export comparator.Solution.ndjson",
+        "con-ron --jobs=2 --verified comparator.Solution.ndjson"
+      ],
+      "output": [
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!",
+        "con-ron: accepted 55843 declarations (--verified)"
+      ],
+      "comparator_exit": 0,
+      "con_ron_exit": 0
+    },
+    "comparator.example.json": {
+      "challenge_sha256": "6e0a91ea07f6299040140389ea95d8296dfd6097e28b851b98f83197405d2640",
+      "solution_sha256": "39bb92df6e76b3728740c868748ff385bdeb2e2d495cdc68610f288f5c00a826",
+      "theorems": 1,
+      "solution_export_bytes": 292933789,
+      "kernel_declarations": 45741,
+      "commands": [
+        "lake comparator --config comparator.example.json --challenge-from-export comparator.example.ExampleChallenge.ndjson --solution-from-export comparator.example.ExampleSolution.ndjson",
+        "con-ron --jobs=2 --verified comparator.example.ExampleSolution.ndjson"
+      ],
+      "output": [
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!",
+        "con-ron: accepted 45741 declarations (--verified)"
+      ],
+      "comparator_exit": 0,
+      "con_ron_exit": 0
+    }
+  }
+}
