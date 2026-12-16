@@ -1,6 +1,6 @@
 # Mathematical scope
 
-The source is Wolfgang Arendt and Matthew J. Colbrook, *Cyclicity of the boundary spectrum for positive semigroups*, manuscript dated 10 December 2026, SHA-256 `746ace9dc34aa9c8a4d5118b8ad71d6ac3168e80ca1f41ae05e7df6d54d9ba8e`.
+The source is Wolfgang Arendt and Matthew J. Colbrook, *Cyclicity of the boundary spectrum for positive semigroups*, manuscript dated 10 December 2026, SHA-256 `746ace9dc34aa9c8a4d5118b8ad71d6ac3168e80ca1f41ae05e7df6d54d9ba8e`. The additional statement of Theorem 4.4 follows the revised manuscript dated 16 December 2026, label `thm:asymptotics`, TeX SHA-256 `2accdb42af2d892d685d50de1543bca8cd56b284e62644bc34c28bd7e017d8a0`, PDF SHA-256 `fe65aa385c10004afb18b6f9e3e4b3fab64559cfaf81ae759269d4a363e2a3c2`.
 
 ## Boundary cyclicity and the semigroup application
 
@@ -86,5 +86,14 @@ On $C(\mathbb T\times[0,1])$, let $T(t)$ translate the angular variable by $+t$,
 | Resolvent and power norms | For $z\notin i\mathbb Z$, the one-period integral gives $Q=R(z,D_\theta)$. The operators $V$ and $Q$ commute. The interval and fiberwise power norms are $1/m!$, and $R(z,A)=Q(I-VQ)^{-1}=\sum_{m\geq0}Q^{m+1}V^m$ in operator norm. For positive real parameters the resolvent preserves the pointwise positive cone. [Volterra powers](VolterraProofs.lean) · [Fiberwise estimates](VolterraModes.lean) · [Factorization and series](VolterraExample.lean) |
 | Modes, spectrum and singularities | For $e_n(\theta,x)=e^{in\theta}$, the output of $R(z,A)$ is $e^{in\theta}(z-in)^{-1}\exp(x/(z-in))$. The spectrum equals $i\mathbb Z$. At each $in$ the operator-valued resolvent is analytic on a punctured neighborhood and fails to be meromorphic at the center. Evaluation of the mode at $(0,1)$ detects the essential singularity. [Modes](VolterraExample.lean) · [Spectrum](VolterraSpectrum.lean) · [Analyticity](ResolventAnalytic.lean) · [Singularities](VolterraGrowth.lean) |
 | Eigenspaces and growth | Fourier coefficients and the Volterra integral’s trivial eigenspaces give empty point spectrum for $A$. For every real $a>0$, $\lVert aR(a,A)\rVert=e^{1/a}$, so the scaled norm tends to infinity as $a\downarrow0$. [Fourier argument](VolterraFourier.lean) · [Norm and divergence](VolterraGrowth.lean) |
+
+## Asymptotic behaviour of positive semigroups (Theorem 4.4)
+
+The statement uses the same complex Banach lattice, positive $C_0$-semigroup and strong generator graph as the main theorem. The supremum of the real parts of the spectrum is zero. We assume right continuity in operator norm at some $t_0>0$. This is continuity of the operator-valued map on $[t_0,\infty)$ at its left endpoint. The independent Challenge reproduces these definitions and imports only Mathlib. [Statement](AsymptoticChallenge.lean) · [Proof-side definitions](PaperDefinitions.lean)
+
+1. The intersection of the spectrum with the imaginary axis is exactly $\{0\}$. This conclusion uses no isolation assumption.
+2. Suppose some open ball about zero contains no other spectral point. The two closed complex subspaces are complementary and invariant under every $T(t)$ for $t\geq 0$. The estimate $\|T(t)x\|\leq M e^{-\varepsilon t}\|x\|$ holds with the same $M\geq1$ and $\varepsilon>0$ for all $x\in E_1$ and $t\geq0$. It is equivalent to the operator norm bound on the restriction. On $E_2$ the restricted operators agree with $T(t)$ for nonnegative time. The strong generator of this restriction has spectrum exactly $\{0\}$.
+
+The Lean proof uses boundary cyclicity and the bicommutant of the semigroup and $R=(1-A)^{-1}$. For a character with $\varphi(R)\ne0$ the scalar orbit is $\exp(t(1-1/\varphi(R)))$. Integer multiples of a nonzero imaginary spectral point would contradict right norm continuity. If zero is isolated, the Riesz projection of $R$ at one separates the two summands. Characters annihilating $R$ vanish on $T(1)$. The time-one operator on the complementary summand has spectral radius less than one. These arguments give the conclusions directly, without requiring the general eventual norm continuity theorems cited in the paper. [Character argument](CharacterEvolution.lean) · [Projection](JointProjection.lean) · [Splitting](InvariantSplit.lean) · [Complete proof](AsymptoticSolution.lean)
 
 The constructions cited in the historical discussion remain mathematical attributions. The kernel checks the formal theorems, including the conditional deductions above. The verification record identifies the declaration lists covered by each check. [Verification record](VERIFICATION.md) · [Project provenance](formalization.yaml)

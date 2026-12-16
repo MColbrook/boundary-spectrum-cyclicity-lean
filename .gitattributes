@@ -3,3 +3,5 @@
 *.json -text
 lean-toolchain -text
 lakefile.toml -text
+# Keep the generated verification record readable across platforms.
+verification.json text eol=lf

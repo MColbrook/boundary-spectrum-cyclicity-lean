@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the two Lean comparisons and the named axiom checks."""
+"""Reproduce the three Lean comparisons and the named axiom checks."""
 
 import argparse
 import hashlib
@@ -13,8 +13,14 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parent
-CONFIGS = ("comparator.json", "comparator.example.json")
-QUERIES = ("Axioms.lean", "FullAxioms.lean", "ExampleAxioms.lean", "AdditionalAxioms.lean")
+REPORTS_FOR = {
+    "comparator.json": ("Axioms.lean", "FullAxioms.lean"),
+    "comparator.example.json": ("ExampleAxioms.lean",),
+    "comparator.asymptotic.json": ("AsymptoticAxioms.lean",),
+}
+CONFIGS = tuple(REPORTS_FOR)
+QUERIES = ("Axioms.lean", "FullAxioms.lean", "ExampleAxioms.lean", "AdditionalAxioms.lean",
+           "AsymptoticAxioms.lean")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 COMPILER = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
 CON_RON_SHA256 = "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de"
@@ -94,10 +100,9 @@ def audit(record):
         for verdict in ("nanoda kernel accepts the solution", "Lean default kernel accepts the solution",
                         "Your solution is okay!", f"con-ron: accepted {result['kernel_declarations']} declarations (--verified)"):
             require(verdict in result["output"], f"Missing kernel acceptance in the receipt: {name}")
-        checked = (set(reports["Axioms.lean"]) | set(reports["FullAxioms.lean"])
-                   if name == "comparator.json" else set(reports["ExampleAxioms.lean"]))
+        checked = {decl for query in REPORTS_FOR[name] for decl in reports[query]}
         require(set(targets) <= checked, f"A compared theorem has no axiom report: {name}")
-    print(f"Matched {len(hashes)} Lean sources, both configurations and the toolchain and dependency pins.")
+    print(f"Matched {len(hashes)} Lean sources, {len(CONFIGS)} configurations and the toolchain and dependency pins.")
     print("Recorded axiom reports:", ", ".join(f"{p} ({len(reports[p])})" for p in QUERIES))
 
 
@@ -165,6 +170,7 @@ def main():
     version = run(["lake", "env", "lean", "--version"], capture=True)
     require("version 4.35.0," in version and COMPILER in version, "Expected the pinned Lean compiler.")
     run(["lake", "build", "Challenge", "Solution", "ExampleChallenge", "ExampleSolution",
+         "AsymptoticChallenge", "AsymptoticSolution",
          *(Path(query).stem for query in QUERIES)])
     live_axioms(record)
     for config in CONFIGS:
@@ -172,7 +178,7 @@ def main():
         if checker:
             with tempfile.TemporaryDirectory(prefix="cyclicity-exports-") as directory:
                 compare_exports(config, checker, record, Path(directory))
-    print("Both comparisons and all live axiom queries passed.")
+    print("All comparisons and all live axiom queries passed.")
 
 
 if __name__ == "__main__":

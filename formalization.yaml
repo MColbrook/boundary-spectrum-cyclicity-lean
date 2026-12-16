@@ -9,7 +9,9 @@ project:
     Accumulation of the boundary ordinates at zero gives the whole vertical
     line through s. A second comparison treats a Volterra perturbation of
     rotations with spectrum iℤ, empty point spectrum, and scaled resolvent
-    norm exp(1/a) at each positive real a.
+    norm exp(1/a) at each positive real a. Theorem 4.4 excludes nonzero
+    imaginary spectrum at spectral bound zero under right norm continuity
+    at one positive time and gives an invariant splitting if zero is isolated.
   authors: ["Wolfgang Arendt", "Matthew J. Colbrook"]
   responsible_maintainers: ["Matthew J. Colbrook"]
   license: "Apache-2.0"
@@ -19,8 +21,8 @@ classification:
 sources:
   - title: "Cyclicity of the boundary spectrum for positive semigroups"
     authors: ["Wolfgang Arendt", "Matthew J. Colbrook"]
-    type: "manuscript"
-    location: "Manuscript dated 10 December 2026, Theorem 1.1 and §§2–4"
+    type: "paper"
+    location: "Manuscript, Theorem 1.1 and §§2–4 including the revised Theorem 4.4"
     relationship: "formalizes"
     note: "The correspondence between the mathematical results and the Lean development is in CLAIMS.md."
   - title: "On the Cyclicity Conjecture"
@@ -39,6 +41,8 @@ status:
     Corollary 4.1 and 33 supporting theorems. A separate comparison verifies the
     Volterra-perturbed rotation example, including the generator, spectrum,
     empty point spectrum, essential singularities and real-axis norm.
+    The third comparison verifies both conclusions of Theorem 4.4, including
+    the uniform exponential estimate and the restricted generator spectrum.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -51,8 +55,10 @@ automation:
       prompting_notes: "Develop proofs under the hypotheses of the paper and compare them against separately reviewed Lean statements."
   notes: >-
     Codex agents wrote the Lean formalisation, checked the correspondence with the
-    manuscript, and reviewed the proof arguments. VERIFICATION.md describes the
-    AI reviews and the independent kernel checks.
+    manuscript, and reviewed the proof arguments. Wolfgang Arendt and Matthew J.
+    Colbrook checked the original Lean theorem statements against the paper.
+    Matthew J. Colbrook also checked the new Theorem 4.4 statement. VERIFICATION.md
+    describes the human and AI reviews and the independent kernel checks.
 fidelity:
   divergences: >-
     The ordered enlargement is implemented as the complexification of the real
@@ -61,14 +67,16 @@ fidelity:
     proof, and a separate theorem gives the Wallis asymptotic. The realization
     theorems of Derndinger and Glück and the construction of Glück’s Markov
     example are cited inputs to the corresponding examples. Their uses are
-    specified in CLAIMS.md.
+    specified in CLAIMS.md. For Theorem 4.4 the Lean proof uses characters
+    of a commutative operator algebra and a Riesz projection for the resolvent.
 review:
-  status: "Human authors checked the Lean statements. Additional AI review and kernel verification completed."
+  status: "Human review of the original statements and Matthew J. Colbrook's review of Theorem 4.4. AI review and kernel verification include Theorem 4.4."
   reviewers: ["Wolfgang Arendt", "Matthew J. Colbrook", "OpenAI Codex (AI review)"]
   notes: >-
-    Wolfgang Arendt and Matthew J. Colbrook checked the Lean statements against
-    the mathematical statements in the paper. Codex agents also reviewed statement
-    fidelity and proof arguments. Comparator and the kernels checked the proofs.
+    Wolfgang Arendt and Matthew J. Colbrook checked the original Lean statements
+    against the paper. Codex agents reviewed the statements and proofs, including
+    the new Theorem 4.4. On 16 December 2026, Matthew J. Colbrook confirmed
+    that he had reviewed the new Theorem 4.4 statement.
 alignment:
   namespace: "CyclicityPalo, CyclicityVerified, CyclicityExamples"
   statements:
@@ -87,5 +95,9 @@ alignment:
     - source: "Section 4, rotations with a Volterra perturbation"
       lean: "CyclicityExamples.rotations_with_volterra_perturbation"
       module: "ExampleSolution"
+      status: "proved"
+    - source: "Theorem 4.4"
+      lean: "CyclicityPalo.positiveC0Semigroup_asymptotics"
+      module: "AsymptoticSolution"
       status: "proved"
 acknowledgements: "The Lean, Mathlib and BanLat contributors."

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "AsymptoticChallenge",
+  "solution_module": "AsymptoticSolution",
+  "theorem_names": [
+    "CyclicityPalo.positiveC0Semigroup_asymptotics"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

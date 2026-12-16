@@ -1,7 +1,7 @@
 {
-  "description": "Local Lean verification of the boundary-spectrum theorems, the Volterra example and supporting results.",
+  "description": "Local Lean verification of the boundary-spectrum theorems, the Volterra example, Theorem 4.4 and supporting results.",
   "scope": {
-    "source_sha256": "SHA-256 of exact Lean source bytes, checked against the three final source manifests. The axiom reports cover the named queries.",
+    "source_sha256": "SHA-256 of the exact Lean source bytes. The axiom reports cover the named queries.",
     "environment_sha256": "SHA-256 of the original pinned toolchain selector and dependency manifest.",
     "config_sha256": "SHA-256 of the exact comparator configuration bytes.",
     "comparisons": "The challenge and solution SHA-256 values are hashes of complete lean4export NDJSON bytes. The kernel declaration count includes transitive dependencies. The command lines below use directory-independent filenames for the exports.",
@@ -54,12 +54,16 @@
   },
   "config_sha256": {
     "comparator.json": "2bd0d563ecbdc12a7b70e77fa4e6e4f562749f94fecee2fe8a14b0991c8e9a34",
-    "comparator.example.json": "fa7a5d6219413ea599540abc5657f11f57ce8f6ebe186c7ec7e03e9c024a600b"
+    "comparator.example.json": "fa7a5d6219413ea599540abc5657f11f57ce8f6ebe186c7ec7e03e9c024a600b",
+    "comparator.asymptotic.json": "ecc1bf85481c7a4fd74c2bad2f8682e7beada6d1385892e3e3c1328d7f1132c2"
   },
   "source_sha256": {
     "AdditionalAxioms.lean": "ad2bb7adb2ea74d92442541ebe9357845249261ff2d4e15d4baf59c8f1e44090",
     "AlignmentProofs.lean": "a8167b57a29d1ba89b218520d0f72a31f38a2b94f3ca98f898a2df0b1fac8985",
     "ApproximateProofs.lean": "4b5d678054a2e054258fa7c0b11fa986621565a96e39ed649a31ae121f6d1064",
+    "AsymptoticAxioms.lean": "40cce11f9167d3275767628074f8c94d090704b49a60818c7420134831f69ab8",
+    "AsymptoticChallenge.lean": "4b7f8ae0b44a6655c8a5532dd1f1be71040752f7c0a1084982ac9753e12d7aa8",
+    "AsymptoticSolution.lean": "e0a4e1d3e9bca0805ab3c79f9cfdfcdbcdafbde42ad88ba4f7bc71055b3ec091",
     "AverageCriticality.lean": "b473b2f9d466464732feaf565fe6456a270db7a69a860c25ef39cebe5afb5aa0",
     "Axioms.lean": "d0cfa5968eaae9b00c1d680fcd56640b00b3dc3fb689bd1f11ff14289584ef9e",
     "BanLatPort/AMSpace/Basic.lean": "e1d637130345d41c35246b28cdff7f70bce0ece37f3e5aea3916f2e5712f0daa",
@@ -107,10 +111,13 @@
     "BlockLiftProofs.lean": "a7501c94f7d190ee065d6ac6837a03a240d3214ce7cd60007ee94ea2248c7357",
     "BoundedExamples.lean": "b145ee0c91265426adf81d22c423953d588c2beeb50d2d53ff73afcb45d0be3e",
     "Challenge.lean": "d8180b4d4c1bb0c9fecf9bb0f4ec3e8ec6c530249433ded5975ba7806b9d68ef",
+    "CharacterAction.lean": "2e478dc167912bdfe872182abfc0eeaa39a870d4e1c1313a0a0e24d6d8ec3cd0",
+    "CharacterEvolution.lean": "5daf79b1ae9f2ba64366aa7e5653fc916a260fafbf547d2d95a04dae7d22499a",
     "ComplexPairDuality.lean": "87e498f1b60a6cca8546204d155cd6d16867e84e45c744a5a360135fd4af4627",
     "ContractiveLift.lean": "b49921f2f126344ec930bd744c404d5a8f7c49a519b0b889c5d61f8424d6460f",
     "CriticalProofs.lean": "a5c5d41bb8a6cc2c61c98a62224372bb6d538fc285e742e6c9a978c69ccf2b22",
     "CylinderModel.lean": "6c867c4ebb8cc53a8c4986df069fcf06d4e286e97cbbfe9c91dbaa4e8612fcf4",
+    "DecayPowers.lean": "c0a00bfd889e09d05fa49f71fa036207864b2067bb98699039e1b150cdf719c0",
     "DominatedPencil.lean": "364efdb232da7969ee42cb76960a6da1d48c5746255bb93831b71c960420a652",
     "ExampleAxioms.lean": "470472b9f2675ff4cb15da2a91496cc11d28eeccba6298cd684eb9ebb8c171aa",
     "ExampleChallenge.lean": "48e9d059298677673ba82fb8d9cbed91fbc10e73215627025589d465792287df",
@@ -125,6 +132,10 @@
     "GeneratorProofs.lean": "a6861f113aeb60fc0008d18f3e89902a8fa6eba58c4c3bcc5fb125aca652b59a",
     "GeometryProofs.lean": "ff331c3826d2b575eff788678278f0cc0d9af0a1fe69489e54fc7c96a049db35",
     "IntegerLimit.lean": "044e8d505f77a6bbd03c9ae4a0b5189b70b888360f312320e17a9153461cff10",
+    "InvariantSplit.lean": "a72d1f7ad2d5159dc7b64bcc94bec9f46ced459b46672bccbc5ec0770a698c49",
+    "IsoIdempotent.lean": "3051fff84bef39275a9f3f31a3388a580637ee7bdbe5505249dc9546fbbd96c0",
+    "JointProjection.lean": "bca2d5202c174ed7d3f4ad3ddf2b6ade1972e854a7d53903e121f6a386b7090b",
+    "JointSpectrum.lean": "88c9a01c21c6cefb4609e7b89b56e7590cd51c26ea87ae2c46cdee7c7eb257da",
     "LaplaceProofs.lean": "5f97272fa123928c9df32584f17649039f0a0f5407298b451d4d2c92818e4d66",
     "LatticeProofs.lean": "3905b69740bb775b6123f74cc235d28bb6bb27ab5728f1e9659a0d8e49c35e8b",
     "LiftedRadius.lean": "ab51e1ca8d8fbaa2930107b9aa34d4369fc8e8e772c6329c58d5f6fe2ba84942",
@@ -138,6 +149,7 @@
     "OrderLiftProofs.lean": "ae8268ba57804d0c2f12b4a7eeb21d932df5dc19065d363d4138829f3db2720f",
     "PaperDefinitions.lean": "54ded7b6c09e01d63d9bb24561c0b9d6ff06a254a3cdee4e250a6a1ca919ba5b",
     "PaperGeometry.lean": "8635105a42380695bb05dc860e3711d3a25733e8d81ce42ad8823a8bca2bbf05",
+    "PartSpectrum.lean": "29aad71eb08913ac483fd966b27f59db41e152a542041122500a7b65c18172d0",
     "PencilProofs.lean": "94d295b846981dc11a413591e5e01c285f72d96f6919c6ec125e6fa0f246e175",
     "PhaseGlobal.lean": "00fdc680c7a72cc566c669209fec3908056232d7c3d0c55bad2b28e4835dedab",
     "PhaseIdeal.lean": "7fa02e3eb650ac5cc333a80da6c08ab99a346eba374a881805e63914b4405df5",
@@ -152,10 +164,13 @@
     "RotationProofs.lean": "1009e437ef351c848cf3594efc8f9541deecfa605dd767dea0a355aec72737f6",
     "RotationSpectrum.lean": "93fa7e000547b3953c610ae4a6ac0e47c20b481f5f457ccf5ac3035288acb9ea",
     "RotationSum.lean": "9731e30e5b4e57e3909556fb1122272f98cb5e2dd0db2e086b41357a40173a24",
+    "ScalarEvolution.lean": "7c71ac9f94260c4d7de17a75fe8834f98e7a010994e8624d086e75cb1479ee61",
+    "SemiDerivative.lean": "1bdefc7f34654b950a0a784529f252f739d4f2b9b3084963edacde31d756270c",
     "SemigroupProofs.lean": "afe9bba3263e93d1465a1d3841a51c2416de3d6b720e402f935d73ea0ff1e233",
     "Solution.lean": "b7c7819ab4d66859b458839278aba6fd379389627a82eb4ed372b99de36cbe92",
     "SourceDetails.lean": "f72c13fb295e38d2c9c5035a35773d4e4d2bb8f4f825ab84a30e696a848937f7",
     "SpectralProofs.lean": "3010da988f12f84e968afa24c486afe88d0a28b0ce3ae214838bd5d2f71a48d6",
+    "SpectralSeparation.lean": "8388b4343e1e92758208cd209c392bf8004da0c904dc424bbe6b65ae65619b13",
     "StirlingProofs.lean": "6bf308a5a195c76587538e2f16a6aae6d8f94fe4f4124fa4421d594233f25e06",
     "TranslationProofs.lean": "7f32e19d457cc61a2c3d320551f7d7e519a1dcafee7a55e1f4f4159a732bf0cc",
     "VesentiniProofs.lean": "336b8702a3f8dd2ab08b95dbd574c2575ccb57a7da6b4010ef58af044676eea3",
@@ -627,6 +642,13 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    "AsymptoticAxioms.lean": {
+      "CyclicityPalo.positiveC0Semigroup_asymptotics": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   },
   "comparisons": {
@@ -668,6 +690,27 @@
         "Lean default kernel accepts the solution",
         "Your solution is okay!",
         "con-ron: accepted 45741 declarations (--verified)"
+      ],
+      "comparator_exit": 0,
+      "con_ron_exit": 0
+    },
+    "comparator.asymptotic.json": {
+      "challenge_sha256": "8c90b281420814861ba699e1c65a86b50cf5f974b0d1d14902273ff49f2d844e",
+      "solution_sha256": "dbfc8ad2eb84cd3d05873e02bd3ae681d04893d007ebf68393162326f24c545a",
+      "theorems": 1,
+      "solution_export_bytes": 409502805,
+      "kernel_declarations": 55835,
+      "commands": [
+        "lake comparator --config comparator.asymptotic.json --challenge-from-export AsymptoticChallenge.ndjson --solution-from-export AsymptoticSolution.ndjson",
+        "con-ron --jobs=2 --verified AsymptoticSolution.ndjson"
+      ],
+      "output": [
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!",
+        "con-ron: accepted 55835 declarations (--verified)"
       ],
       "comparator_exit": 0,
       "con_ron_exit": 0

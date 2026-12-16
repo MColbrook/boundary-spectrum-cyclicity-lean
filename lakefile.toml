@@ -1,6 +1,6 @@
 name = "cyclicity_palomar"
 version = "0.1.0"
-defaultTargets = ["Challenge", "Solution", "ExampleChallenge", "ExampleSolution", "Axioms", "FullAxioms", "ExampleAxioms", "AdditionalAxioms"]
+defaultTargets = ["Challenge", "Solution", "ExampleChallenge", "ExampleSolution", "Axioms", "FullAxioms", "ExampleAxioms", "AdditionalAxioms", "AsymptoticChallenge", "AsymptoticSolution", "AsymptoticAxioms"]
 
 [[require]]
 name = "mathlib"
@@ -220,3 +220,45 @@ name = "VolterraSingularity"
 
 [[lean_lib]]
 name = "VolterraSpectrum"
+
+[[lean_lib]]
+name = "AsymptoticAxioms"
+
+[[lean_lib]]
+name = "AsymptoticChallenge"
+
+[[lean_lib]]
+name = "AsymptoticSolution"
+
+[[lean_lib]]
+name = "CharacterAction"
+
+[[lean_lib]]
+name = "CharacterEvolution"
+
+[[lean_lib]]
+name = "DecayPowers"
+
+[[lean_lib]]
+name = "InvariantSplit"
+
+[[lean_lib]]
+name = "IsoIdempotent"
+
+[[lean_lib]]
+name = "JointProjection"
+
+[[lean_lib]]
+name = "JointSpectrum"
+
+[[lean_lib]]
+name = "PartSpectrum"
+
+[[lean_lib]]
+name = "ScalarEvolution"
+
+[[lean_lib]]
+name = "SemiDerivative"
+
+[[lean_lib]]
+name = "SpectralSeparation"
